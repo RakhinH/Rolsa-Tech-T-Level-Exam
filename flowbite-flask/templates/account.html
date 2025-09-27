@@ -1,0 +1,18 @@
+{% extends "navbar.html" %}
+{% block title %}Account{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+    {{ super() }}
+    <body class="bg-rose-300">
+        <a href="/login"> Logout </a>
+        <div>
+            <p>{{email}}</p>
+            <p>*******</p>
+        </div>
+    </body>
+
+    
+{% endblock %}

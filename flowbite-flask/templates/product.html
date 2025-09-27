@@ -1,0 +1,34 @@
+{% extends "navbar.html" %}
+{% block title %}Products{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+    {{ super() }}
+    <body class="bg-orange-100 max-w-screen max-h-screen">
+        <div class="m-2">
+            <div class="border-1 rounded-2xl drop-shadow-lg border-rose-500 pt-1 bg-rose-300 w-full h-fit">
+                <table class="table-auto w-full text-left rtl:text-right place-items-start">
+                    <thead>
+                        <tr class="">
+                            <th class="px-6 text-center underline">Product</th>
+                            <th class="px-6 text-center underline">Description</th>
+                            <th class="px-6 text-center underline">Quantity</th>
+                            <th class="px-6 text-center underline">Price</th>
+                        </tr>
+                    </thead>
+                    {% for row in allproduct %}
+                    <tr>
+                        <td class=" text-center font-semibold">{{ row[0] }}</td>
+                        <td class=" text-justify p-3">{{ row[1] }}.</td>
+                        <td class=" text-center"><span class="font-bold">{{ row[2] }}</span><br>{{ row[0] }}'s avaliable.</td>
+                        <td class=" text-center font-bold">{{ row[3] }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </body>
+    
+{% endblock %}

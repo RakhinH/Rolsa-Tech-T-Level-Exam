@@ -1,0 +1,165 @@
+{% extends "navbar.html" %}
+{% block title %}CO2 Calculator{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+    {{ super() }}
+    <body class="max-w-screen max-h-screen bg-orange-100">
+        <div class="p-10">
+            <div class="bg-yellow-100 rounded-2xl p-2 drop-shadow-lg">
+                <div class="p-4">
+                    <div class="mb-2">
+                        <h1 class="underline font-bold text-xl text-black">Questions:</h1>
+                        <p class="text-sm text-gray-700 font-bold">
+                            • The time constraint of the questions asked, is within an entire week.
+                        </p>
+                    </div>
+
+                    <!-- Questions below, which send the answer -->
+                    <div>
+                        <form action="{{url_for('calculator')}}" method="post">
+                            <!-- how many people in the house -->
+                            <div class=" p-3 rounded-full bg-green-100 drop-shadow-md">
+                                <div class="pl-2 ">
+                                    <label for="pplhouse">How many permenant residents at your house?</label>
+                                    <input type="number" class=" text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" id="pplhouse" name="pplhouse" min="1" max="20" required><br>
+                                </div>
+                            </div>
+
+                            <!-- main mode of transport in household -->
+
+                            <div class="mt-3">
+                                <div class=" p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="transport">What is the main mode of transport used in your house?</label>
+                                        <select class="h-fit font-semibold text-gray-600 text-xs rounded-lg bg-blue-100 border-none shadow-xs" id="transport" name="transport" required>
+                                            <option value="nothing">Choose</option>
+                                            <option value="car">Car</option>
+                                            <option value="bus">Bus</option>
+                                            <option value="bike">Bike</option>
+                                        </select><br>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- how many cars in household -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="carstotal" >How many cars at your house?</label>
+                                        <input type="number" id="carstotal" name="carstotal" min="0" max="20" class="text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" required><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+                            <!-- total miles produced by cars in household -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="carmile">How many miles done by the cars in your house?</label>
+                                        <input type="number" id="carmile" name="carmile" min="0" max="4900" class="text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" required><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+                            <!-- what kind of heating do you use -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="heatingtype">What kind of heating type do you use?</label>
+                                        <select class="h-fit font-semibold text-gray-600 text-xs rounded-lg bg-blue-100 border-none shadow-xs" id="heatingtype" name="heatingtype" required>
+                                            <option value="nothing">Choose</option>
+                                            <option value="gas">Gas</option>
+                                            <option value="oil">Oil</option>
+                                            <option value="coal">Coal</option>
+                                            <option value="electric">Electric</option>
+                                        </select><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+
+                            <!-- how many hours is the heating on -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="heatinghours">How many hours is the heating on for?</label>
+                                        <input type="number" id="heatinghours" name="heatinghours" min="0" max="168" class="text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" required><br>
+                                    </div>
+                                </div>
+                             </div>     
+
+                            <!-- what kind of energy used for stove -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="stovetype">What kind of stove do your have?</label>
+                                        <select class="h-fit font-semibold text-gray-600 text-xs rounded-lg bg-blue-100 border-none shadow-xs" id="stovetype" name="stovetype" required>
+                                            <option value="nothing">Choose</option>
+                                            <option value="gas">Gas</option>
+                                            <option value="electric">Electric</option>
+                                        </select><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+                            <!-- what kind of energy used for oven -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="oventype">What kind of oven do you have?</label>
+                                        <select class="h-fit font-semibold text-xs text-gray-600 rounded-lg bg-blue-100 border-none shadow-xs" id="oventype" name="oventype" required>
+                                            <option value="nothing">Choose</option>
+                                            <option value="gas">Gas</option>
+                                            <option value="electric">Electric</option>
+                                        </select><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+                            <!-- total hours of stove and oven used -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="stoveoventotal">In total, how many hours is the stove and oven used?</label>
+                                        <input type="number" id="stoveoventotal" name="stoveoventotal" min="0" max="168" class="text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" required><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+                            <!-- how many meals cooked -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="mealscooked">How many meals cooked in your house?</label>
+                                        <input type="number" id="mealscooked" name="mealscooked" min="1" max="100" class="text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" required><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+
+                            <!-- amount of total electricity used -->
+                             <div class="mt-3">
+                                <div class="p-3 rounded-full bg-green-100 drop-shadow-md">
+                                    <div class="pl-2">
+                                        <label for="electricitytotal">Total hours of electricity used in your household?</label>
+                                        <input type="number" id="electricitytotal" name="electricitytotal" min="0" max="168" class="text-sm font-medium text-gray-900 h-7 w-15 rounded-lg bg-blue-100 border-none shadow-xs" required><br>
+                                    </div>
+                                </div>
+                             </div>
+                            
+                            
+                            <div class="flex justify-between pt-4">
+                                <button type="submit" class="order-3 text-black bg-blue-200 hover:bg-blue-400 font-medium rounded-3xl text-sm w-full sm:w-auto px-5 py-2.5 text-center ">Submit</button>
+                            </div>
+                            
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+{% endblock %}

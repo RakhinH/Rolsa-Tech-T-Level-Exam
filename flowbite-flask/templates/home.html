@@ -1,0 +1,26 @@
+{% extends "navbar.html" %}
+{% block title %}Home{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+    {{ super() }}
+    <div class="h-screen w-full  bg-orange-100">
+        <div class="p-4 grid grid-cols-3 place-items-start">
+            <div class="w-60 h-fit p-1 pl-2 rounded-lg bg-rose-400 drop-shadow-md">
+                <p class="text-sm">Rolsa Technologies can provide customers with green energy products currently avaliable on the market. Information on how to reduce customers carbon footprint.</p>
+            </div>
+        </div>    
+        <div class="pl-4">
+            <div class="w-85 h-fit p-1 pl-2 border-1 border-rose-300 rounded-lg bg-rose-200 drop-shadow-md text-justify">
+                <p class="text-sm">Users can use the <a href="/calculator" class="hover:underline hover:text-sky-400 text-rose-600">Carbon Footprint Calculator</a> to help show how much carbon dioxide they produce in a year. We hope this helps users reduce their carbon emissions and save the planet.</p>
+                
+            </div>
+        </div>
+        
+    </div>     
+    
+{% endblock %}
+
+

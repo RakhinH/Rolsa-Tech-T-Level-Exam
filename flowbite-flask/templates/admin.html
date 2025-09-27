@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{url_for('static',filename='dist/output.css')}}">
+    <title>Admin</title>
+</head>
+    <body class="bg-white">
+        <nav class="bg-stone-600 w-full z-20 top-0 start-0  ">
+            <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <span class="self-center text-2xl font-semibold whitespace-nowrap text-white">Rolsa Technologies</span>
+                </div>
+                <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                    <a href="/login" class="text-white bg-stone-700 hover:bg-stone-800 hover:drop-shadow-md focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center ">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+
+        <div class="ml-10 mr-10 mt-5">
+            <h1 class="font-bold text-2xl pb-4 font-serif">Admin</h1>
+            <div class=" bg-stone-400 rounded-tr-3xl rounded-bl-3xl drop-shadow-md">
+                <div class="p-4">
+                    <div class="mb-5">
+                        <p class="font-serif">Insert dates into table, using the input field down below.</p>
+                    </div>
+                    <div>
+                        <form action="{{url_for('admin')}}" method="post">
+                            <label for="date" class="font-mono text-lg">ADD DATE:</label><br>
+                            <input class="h-9 text-black border-none mb-2 text-md font-mono" type="text" id="date" name="date" placeholder="e.g. 23-01-2006"><br>
+                        
+                            <div class="mt-5 mb-4"></div>
+                            <hr>
+                            <!-- Insert a name for the product -->
+                            <label for="name" class="font-mono uppercase text-lg">Name of the product:</label><br>
+                            <input class="h-9 text-black border-none mb-2 text-md font-mono" type="text" id="name" name="name" placeholder="e.g. Solar Panel"><br>
+
+                            <!-- Insert a description for the product -->
+                            <label for="description" class="font-mono uppercase text-lg">Description of the product:</label><br>
+                            <input class="h-9 text-black border-none mb-2 text-md font-mono" minlength="20" type="text" id="description" name="description" placeholder="e.g. A blue face with an iron stand."><br>
+
+                            <!-- Insert the quantity in stock for this product -->
+                            <label for="quantity" class="font-mono uppercase text-lg">Amount of the product:</label><br>
+                            <input class="h-9 text-black border-none mb-2 text-md font-mono" type="number" id="quantity" name="quantity" placeholder="e.g. 264"><br>
+                            
+                            <!-- Insert price for product -->
+                            <label for="price" class="font-mono uppercase text-lg">price of the product:<br>£</label>
+                            <input class="h-9 text-black border-none mb-2 text-md font-mono" type="number" id="price" name="price" placeholder="e.g. 264"><br>
+
+                            <button type="submit" class="text-white h-fit bg-neutral-950 hover:bg-white hover:text-black focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    </body>
+</html>
